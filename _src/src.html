@@ -91,15 +91,30 @@ body.on .copy>:nth-child(1){transition-delay:.5s}body.on .copy>:nth-child(2){tra
 .works .in{max-width:1120px;margin:0 auto}
 h2{font:700 clamp(46px,12vw,72px)/.98 Kar;letter-spacing:-.01em}
 h2 span{display:block;font:400 clamp(18px,4.8vw,21px)/1.6 Heb;color:#6e6255;margin-top:var(--s2);letter-spacing:0}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s1);margin-top:var(--s4)}
-.tabs button{height:52px;border-radius:12px;border:1px solid #e2d6c4;background:#fff;color:#1b1209;font:700 16px Heb;cursor:pointer;transition:background .2s,color .2s}
-.tabs button[aria-selected=true]{background:#1b1209;border-color:#1b1209;color:#fff}
-.pl{position:relative;margin:var(--s3) auto 0;width:min(100%,380px);aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 20px 50px rgba(27,18,9,.25)}
-.pl video{width:100%;height:100%;object-fit:cover;display:block}
-.meta{margin:var(--s3) auto 0;width:min(100%,380px)}
-.meta b{display:block;font:700 34px/1.05 Kar}
-.meta small{display:block;margin-top:var(--s1);font-size:14px;color:#6e6255}
-@media (min-width:900px){.works .in{display:grid;grid-template-columns:1fr 380px;gap:var(--s5);align-items:center}.pl{grid-row:1/4;grid-column:2;margin:0}.meta{margin:var(--s4) 0 0;width:auto}.tabs{max-width:520px}}
+.works{overflow:hidden}
+.works h2{text-align:center}
+.car{position:relative;width:100%;max-width:520px;height:420px;margin:var(--s4) auto 0;touch-action:pan-y}
+.wk{position:absolute;left:50%;top:0;width:206px;height:366px;margin-left:-103px;padding:0;border:3px solid #fff;border-radius:16px;overflow:hidden;background:#000 center/cover;cursor:pointer;box-shadow:0 18px 40px rgba(27,18,9,.28);transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .6s,border-color .3s}
+.wk video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.wk[data-p="0"]{transform:none;z-index:3;border-color:var(--amb)}
+.wk[data-p="1"]{transform:translate(-128px,40px) rotate(-8deg) scale(.72);z-index:2}
+.wk[data-p="-1"]{transform:translate(128px,40px) rotate(8deg) scale(.72);z-index:2}
+.wk[data-p="2"]{transform:translateY(60px) scale(.5);opacity:0;z-index:1;pointer-events:none}
+.wk:focus-visible{outline:3px solid #1b1209;outline-offset:4px}
+.who{text-align:center;font:700 34px/1.05 Kar;min-height:34px}
+.who small{display:block;font:400 17px/1.6 Heb;color:#6e6255;margin-top:var(--s1)}
+.works .wgo{display:flex;margin:var(--s3) auto 0;max-width:380px}
+.works .wsm{text-align:center;margin-top:var(--s2);color:#6e6255}
+@media (min-width:900px){.car{height:440px;max-width:760px}.wk[data-p="1"]{transform:translate(-200px,40px) rotate(-8deg) scale(.8)}.wk[data-p="-1"]{transform:translate(200px,40px) rotate(8deg) scale(.8)}}
+@media (prefers-reduced-motion:reduce){.wk{transition:none}}
+.ov{position:fixed;inset:0;z-index:60;background:rgba(10,7,4,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s2);padding:var(--s2)}
+.ov[hidden]{display:none}
+.ovh{display:flex;align-items:center;justify-content:space-between;width:min(100%,420px);color:#fff}
+.ovh p{font:700 26px/1.1 Kar}
+.ovh .x{height:44px;padding:0 var(--s2);border-radius:12px;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;font:700 16px Heb;cursor:pointer}
+.ovv{width:min(100%,420px);flex:1;min-height:0;display:flex;justify-content:center}
+.ovv video{max-width:100%;max-height:100%;aspect-ratio:9/16;border-radius:16px;background:#000}
+.ov .btn{width:min(100%,420px)}
 
 /* איך זה עובד: סיפור בגלילה */
 .how{background:#f6efe4;color:#1b1209}
@@ -247,15 +262,16 @@ h2 span{display:block;font:400 clamp(18px,4.8vw,21px)/1.6 Heb;color:#6e6255;marg
 
 <section class="works" id="works">
  <div class="in">
-  <h2>מה אתה צריך?<span>תבחר, ותראה מה אני עושה למי שבדיוק כמוך.</span></h2>
-  <div class="tabs" role="tablist">
-   <button role="tab" aria-selected="true" data-w="vsl">VSL</button>
-   <button role="tab" aria-selected="false" data-w="talk">ריל מדבר</button>
-   <button role="tab" aria-selected="false" data-w="pod">פודקאסט</button>
-   <button role="tab" aria-selected="false" data-w="cafe">עסקים</button>
+  <h2>עבודות שעשיתי<span>החלק בין העבודות. נגיעה פותחת עם קול.</span></h2>
+  <div class="car" id="car">
+   <button class="wk" type="button" data-full="v/w_vsl.mp4" data-name="מאמן כושר" data-sub="המטרה: למכור ליווי אונליין" aria-label="לפתוח את העבודה למאמן כושר עם קול" style="background-image:url(v/w_vsl.jpg)"><video muted loop playsinline preload="metadata" poster="v/w_vsl.jpg" src="v/w_vsl.mp4" aria-hidden="true" tabindex="-1"></video></button>
+   <button class="wk" type="button" data-full="v/w_talk.mp4" data-name="יועץ עסקי" data-sub="המטרה: שיכירו אותו כמומחה" aria-label="לפתוח את העבודה ליועץ עסקי עם קול" style="background-image:url(v/w_talk.jpg)"><video muted loop playsinline preload="metadata" poster="v/w_talk.jpg" src="v/w_talk.mp4" aria-hidden="true" tabindex="-1"></video></button>
+   <button class="wk" type="button" data-full="v/w_pod.mp4" data-name="פודקאסט" data-sub="המטרה: להפוך פרק אחד ל-5 רילס" aria-label="לפתוח את העבודה לפודקאסט עם קול" style="background-image:url(v/w_pod.jpg)"><video muted loop playsinline preload="metadata" poster="v/w_pod.jpg" src="v/w_pod.mp4" aria-hidden="true" tabindex="-1"></video></button>
+   <button class="wk" type="button" data-full="v/w_cafe.mp4" data-name="בית קפה ומאפייה" data-sub="המטרה: למלא את שעות הבוקר" aria-label="לפתוח את העבודה לבית קפה ומאפייה עם קול" style="background-image:url(v/w_cafe.jpg)"><video muted loop playsinline preload="metadata" poster="v/w_cafe.jpg" src="v/w_cafe.mp4" aria-hidden="true" tabindex="-1"></video></button>
   </div>
-  <div class="pl"><video id="wv" controls playsinline preload="none" poster="v/w_vsl.jpg" src="v/w_vsl.mp4"></video></div>
-  <p class="meta"><b id="wg">המטרה: למכור ליווי אונליין</b><small id="wm">מאמן כושר · 0:09 · וידאו להמחשה</small></p>
+  <p class="who" id="who" aria-live="polite"></p>
+  <a class="btn wgo" href="#" target="_blank" rel="noopener">רוצה סרטון כזה</a>
+  <p class="small wsm">הסרטונים להמחשה. באתר לדוגמה ההודעה מגיעה ל-Next Point.</p>
  </div>
 </section>
 
@@ -326,6 +342,11 @@ h2 span{display:block;font:400 clamp(18px,4.8vw,21px)/1.6 Heb;color:#6e6255;marg
  </div>
 </section>
 
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovt" hidden>
+ <div class="ovh"><p id="ovt"></p><button type="button" class="x" id="ovx">סגירה</button></div>
+ <div class="ovv"><video id="ovv" controls playsinline preload="none"></video></div>
+ <a class="btn wgo" href="#" target="_blank" rel="noopener">רוצה סרטון כזה</a>
+</div>
 <div class="fl" id="fl"><a class="npb" id="npbar" href="https://ig.me/m/nextpoint.glazer2" target="_blank" rel="noopener"><svg class="d" viewBox="0 0 60 16" aria-hidden="true"><rect x="8" y="6.3" width="44" height="3.4" fill="#f2ede3"/><circle cx="8" cy="8" r="7" fill="#f2ede3"/><circle cx="52" cy="8" r="7" fill="#e8a33d"/></svg><span class="t"><b id="npbt">רוצה אתר כזה לעסק שלך?</b><small>פתיחה בחינם מהרילס שלך, תוך 48 שעות</small></span><span class="c">לפתיחה ←</span></a></div>
 
 <div class="dlg pop" id="pop" role="dialog" aria-modal="true"><div><span class="lgp"><svg class="d" viewBox="0 0 60 16" aria-hidden="true"><rect x="8" y="6.3" width="44" height="3.4" fill="#f2ede3"/><circle cx="8" cy="8" r="7" fill="#f2ede3"/><circle cx="52" cy="8" r="7" fill="#e8a33d"/></svg>Next Point</span><p id="popt">ראית איך ההודעה נכתבה לבד? באתר שלך היא תגיע ישר אליך, מלקוחות אמיתיים.</p><a class="pgo" id="popgo" href="https://ig.me/m/nextpoint.glazer2" target="_blank" rel="noopener">תבנה לי פתיחה בחינם</a><button id="popc">לא עכשיו</button></div></div>
@@ -348,23 +369,41 @@ function f(){
  const gone=sc.getBoundingClientRect().bottom<0;if(gone&&!v.paused)v.pause();else if(!gone&&v.paused&&!hold&&!wPlaying())v.play().catch(()=>{});
  fl.classList.add('show');
 }
-let hold=false,userSet=false;const wv=document.getElementById('wv'),wPlaying=()=>!wv.paused;
+let hold=false,userSet=false;const ovEl=document.getElementById('ov'),wPlaying=()=>!ovEl.hidden;
 function snd(on){v.muted=!on;m.classList.toggle('on',on);m.setAttribute('aria-pressed',on)}
 addEventListener('scroll',f,{passive:true});addEventListener('resize',f);addEventListener('load',f);document.fonts&&document.fonts.ready.then(f);f();
 v.play().catch(()=>{});
 m.onclick=e=>{e.stopPropagation();userSet=true;const on=v.muted;snd(on);if(on){v.currentTime=0;v.play().catch(()=>{snd(false);v.play()})}};
 // סאונד בנגיעה הראשונה: רק בנגיעה אמיתית (לא בגלילה), ואם הדפדפן חסם, חוזרים לשקט והסרטון ממשיך
 function unlock(e){
- if(userSet||(e.target.closest&&e.target.closest('.sb,#wv')))return;
+ if(userSet||(e.target.closest&&e.target.closest('.sb,.wk,.ov')))return;
  if(navigator.userActivation&&!navigator.userActivation.isActive)return;
  userSet=true;v.muted=false;m.classList.add('on');m.setAttribute('aria-pressed',true);
  const pr=v.play();if(pr)pr.catch(()=>{userSet=false;snd(false);v.play().catch(()=>{})});
 }
 ['click','pointerup','touchend','keydown'].forEach(t=>addEventListener(t,unlock,{passive:true}));
-const W={vsl:['המטרה: למכור ליווי אונליין','מאמן כושר'],talk:['המטרה: שיכירו אותו כמומחה','יועץ עסקי'],pod:['המטרה: להפוך פרק אחד ל-5 רילס','פודקאסט'],cafe:['המטרה: למלא את שעות הבוקר','בית קפה ומאפייה']};
-document.querySelectorAll('[data-w]').forEach(t=>t.onclick=()=>{document.querySelectorAll('[data-w]').forEach(x=>x.setAttribute('aria-selected',x===t));const k=t.dataset.w;wv.pause();wv.poster='v/w_'+k+'.jpg';wv.src='v/w_'+k+'.mp4';document.getElementById('wg').textContent=W[k][0];document.getElementById('wm').textContent=W[k][1]+' · 0:09 · וידאו להמחשה'});
-wv.onplay=()=>{hold=true;v.pause()};wv.onpause=()=>{hold=false};
-let wIn=false;new IntersectionObserver(es=>es.forEach(e=>{wIn=e.isIntersecting;fl.classList.toggle('hide',wIn);if(!wIn&&!wv.paused&&!document.fullscreenElement)wv.pause()}),{threshold:.25}).observe(wv);
+// עבודות: קרוסלה, אחת באמצע, מתחלפת כל 5 שניות. נגיעה פותחת מסך מלא עם קול (כמו אצל אנטון)
+(function(){const ws=[...document.querySelectorAll('.wk')],n=ws.length,who=document.getElementById('who'),car=document.getElementById('car');let cur=0,timer=null,sx=null,moved=false,vis=false;
+ function place(){ws.forEach((w,i)=>{let d=(i-cur+n)%n;if(d>n/2)d-=n;w.dataset.p=Math.abs(d)>1?2:d;w.tabIndex=d===0?0:-1});const c=ws[cur];who.innerHTML='';who.append(c.dataset.name);const sm=document.createElement('small');sm.textContent=c.dataset.sub;who.append(sm)}
+ function go(k){cur=(cur+k+n)%n;place()}
+ function start(){if(RM||timer||!vis)return;timer=setInterval(()=>go(1),5000)}
+ function stop(){clearInterval(timer);timer=null}
+ place();
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting;fl.classList.toggle('hide',vis);ws.forEach(w=>{const x=w.querySelector('video');if(vis&&!RM)x.play().catch(()=>{});else x.pause()});vis?start():stop()},{threshold:.3}).observe(car);
+ car.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;moved=false},{passive:true});
+ car.addEventListener('touchmove',e=>{if(sx!==null&&Math.abs(e.touches[0].clientX-sx)>40)moved=true},{passive:true});
+ car.addEventListener('touchend',e=>{if(moved){stop();go(e.changedTouches[0].clientX<sx?1:-1);start()}sx=null});
+ car.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){stop();go(e.key==='ArrowLeft'?1:-1);ws[cur].focus()}});
+ const ov=document.getElementById('ov'),ovv=document.getElementById('ovv'),ovt=document.getElementById('ovt');let last=null;
+ window.wCur=()=>ws[cur].dataset.name;
+ function open(w){last=w;stop();cur=ws.indexOf(w);place();ovt.textContent=w.dataset.name;ovv.src=w.dataset.full;ovv.muted=false;ov.hidden=false;document.body.style.overflow='hidden';hold=true;v.pause();
+  history.pushState({ov:1},'');ovv.play().catch(()=>{});document.getElementById('ovx').focus()}
+ function close(){if(ov.hidden)return;ovv.pause();ovv.removeAttribute('src');ovv.load();ov.hidden=true;document.body.style.overflow='';hold=false;if(last)last.focus();start()}
+ ws.forEach(w=>w.addEventListener('click',()=>{if(moved)return;open(w)}));
+ document.getElementById('ovx').onclick=()=>history.state&&history.state.ov?history.back():close();
+ addEventListener('popstate',close);
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)history.state&&history.state.ov?history.back():close()});
+})();
 document.documentElement.classList.add('js');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.3});document.querySelectorAll('.msg').forEach((m,i)=>{m.style.transitionDelay=(i%2)*0.12+'s';io.observe(m)});
 const hs=document.getElementById('hs'),hvs=[...hs.querySelectorAll('video')],sts=[...hs.querySelectorAll('.st')];let hi=-1;
@@ -394,6 +433,8 @@ document.getElementById('dlgnp').href=document.getElementById('npgo').href;
 const chgo=document.getElementById('chgo');
 chgo.onclick=()=>{const m=chMsg(),t=(NM?'היי אופיר, זה '+NM+'. ':'היי אופיר, ')+'ניסיתי את הבחירה באתר של נדב. ככה נראית הודעה שלקוח היה שולח לי: "'+m+'" אשמח שתבנה לי פתיחה מהעבודות שלי.';
  chgo.href=/^\d{11,13}$/.test(NP_NUM)?'https://wa.me/'+NP_NUM+'?text='+encodeURIComponent(t):'https://ig.me/m/nextpoint.glazer2'};
+document.querySelectorAll('.wgo').forEach(a=>a.onclick=()=>{const m='היי נדב, הגעתי מהאתר. ראיתי את העבודה ל'+wCur()+' ואני רוצה סרטון כזה.',t=(NM?'היי אופיר, זה '+NM+'. ':'היי אופיר, ')+'לחצתי "רוצה סרטון כזה" באתר של נדב. ככה נראית הודעה שלקוח היה שולח לי: "'+m+'" אשמח שתבנה לי פתיחה מהעבודות שלי.';
+ a.href=/^\d{11,13}$/.test(NP_NUM)?'https://wa.me/'+NP_NUM+'?text='+encodeURIComponent(t):'https://ig.me/m/nextpoint.glazer2'});
 new IntersectionObserver(es=>es.forEach(e=>fl.classList.toggle('np',e.isIntersecting)),{threshold:0}).observe(document.getElementById('np'));
 const T={send:'',
 reviews:''};
